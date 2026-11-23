@@ -34,8 +34,8 @@ export default function DownloadSection() {
 
           <div className="mt-9">
             <a
-              href="/assets/download/Simple Island_1.0.0_x64-setup.exe"
-              download="Simple Island_1.0.0_x64-setup.exe"
+              href="/assets/download/Simple Island_1.1.0_x64-setup.exe"
+              download="Simple Island_1.1.0_x64-setup.exe"
               className="inline-flex items-center gap-2.5 bg-[#0071e3] hover:bg-[#0077ed] active:scale-[0.98] text-white text-base sm:text-[17px] font-medium px-7 py-3.5 rounded-full transition-all shadow-sm"
             >
               <Download className="w-4 h-4 stroke-[2.2]" aria-hidden="true" />
