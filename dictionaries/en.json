@@ -12,8 +12,8 @@
   "download": {
     "title": "Ready to experience Simple Island?",
     "description": "Available natively for Windows. Lightweight, fast, and zero clutter.",
-    "buttonText": "Download for Windows (.exe)",
-    "versionInfo": "Version 1.0.0 • Windows 10 / 11 (64-bit)"
+    "buttonText": "Download for Windows (.rar)",
+    "versionInfo": "Version 1.1.0 • Windows 10 / 11 (64-bit)"
   },
   "footer": {
     "copyright": "Copyright © 2026 Faisal Adriansyah. All rights reserved."
