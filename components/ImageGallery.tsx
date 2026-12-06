@@ -19,7 +19,7 @@ const VIDEOS: VideoItem[] = [
   {
     src: "https://maosiwlabnfutfurbiqk.supabase.co/storage/v1/object/public/Simple%20Island/MUSIC%20PLAYER.mp4",
     top: ["Music Player", "Dual Activities"],
-    bottom: ["Utility Menus", "Radial Utility Menus"],
+    bottom: ["Status Bar", "Radial Utility Menus"],
   },
   {
     src: "https://maosiwlabnfutfurbiqk.supabase.co/storage/v1/object/public/Simple%20Island/MUSIC%20PLAYER%20(1).mp4",
