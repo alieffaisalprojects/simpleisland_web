@@ -210,7 +210,7 @@ export default function ImageGallery() {
     <section
       ref={sectionRef}
       aria-label={t.gallery.ariaLabel}
-      className="py-16 md:py-24 bg-white px-6"
+      className="pt-6 pb-16 md:py-24 bg-white px-6"
     >
       <div className="max-w-[1280px] mx-auto flex flex-col items-center">
         <motion.div

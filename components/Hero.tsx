@@ -11,7 +11,7 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="pt-24 pb-16 md:pt-36 md:pb-24 px-6 bg-white"
+      className="pt-24 pb-8 md:pt-36 md:pb-24 px-6 bg-white"
     >
       <div className="max-w-[980px] mx-auto flex flex-col items-center">
         <div className="inline-flex flex-col items-end">
