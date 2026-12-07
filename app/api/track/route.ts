@@ -59,7 +59,15 @@ export async function POST(req: Request) {
     );
   }
   if (req.headers.get("x-track-key") !== expected) {
-    return NextResponse.json({ ok: false }, { status: 401 });
+    // sementara: hanya panjang key, bukan isinya
+    return NextResponse.json(
+      {
+        ok: false,
+        got: (req.headers.get("x-track-key") ?? "").length,
+        want: expected.length,
+      },
+      { status: 401 },
+    );
   }
   if (Number(req.headers.get("content-length") ?? 0) > 4096) {
     return NextResponse.json({ ok: false }, { status: 413 });
