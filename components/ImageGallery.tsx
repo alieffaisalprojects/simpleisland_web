@@ -1,6 +1,12 @@
+// FILE PENGGANTI
+// Simpan di: src/components/ImageGallery.tsx (ganti file lama)
+// Hemat bandwidth Supabase: video baru diunduh saat mendekati layar,
+// dijeda saat keluar layar / tab disembunyikan, dan tidak diunduh otomatis
+// bila pengguna menyalakan Hemat Data.
+
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import {
   motion,
   useScroll,
@@ -26,6 +32,12 @@ const VIDEOS: VideoItem[] = [
     bottom: ["Settings Apps", "Charging + Headset HUD"],
   },
 ];
+
+// mulai unduh saat kartu sudah sedekat ini dari layar
+const LOAD_MARGIN = "400px 0px";
+// video diputar bila sebagian ini terlihat
+const PLAY_THRESHOLD = 0.2;
+const MAX_RETRY = 2;
 
 function LabelRow({
   labels,
@@ -55,9 +67,13 @@ function LabelRow({
 }
 
 function VideoCard({ item, label }: { item: VideoItem; label: string }) {
+  const figRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const stallTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const retries = useRef(0);
+  const inView = useRef(false);
+  const [load, setLoad] = useState(false);
+  const [saveData, setSaveData] = useState(false);
   const [ready, setReady] = useState(false);
   const [stalled, setStalled] = useState(false);
   const [ratio, setRatio] = useState(16 / 9);
@@ -69,38 +85,74 @@ function VideoCard({ item, label }: { item: VideoItem; label: string }) {
     }
   };
 
-  useEffect(() => {
+  // putar hanya bila terlihat dan tab aktif, selain itu jeda
+  const sync = useCallback(() => {
     const el = videoRef.current;
-    if (!el) return;
+    if (!el || !el.getAttribute("src")) return;
+    if (inView.current && document.visibilityState === "visible") {
+      el.play().catch(() => {});
+    } else {
+      el.pause();
+    }
+  }, []);
+
+  useEffect(() => {
+    const fig = figRef.current;
+    const el = videoRef.current;
+    if (!fig || !el) return;
 
     el.muted = true;
     el.defaultMuted = true;
     el.playsInline = true;
 
-    if (el.videoWidth && el.videoHeight) {
-      setRatio(el.videoWidth / el.videoHeight);
-    }
-    if (el.readyState >= 3) setReady(true);
+    // Hemat Data aktif: tunggu pengguna menekan putar
+    const conn = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    const save = !!conn?.saveData;
+    setSaveData(save);
 
-    const tryPlay = () => {
-      el.play().catch(() => {});
-    };
-    const onVisible = () => {
-      if (document.visibilityState === "visible") tryPlay();
-    };
+    // muat sekali saat mendekati layar
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && !save) {
+          setLoad(true);
+          near.disconnect();
+        }
+      },
+      { rootMargin: LOAD_MARGIN },
+    );
 
-    tryPlay();
-    document.addEventListener("visibilitychange", onVisible);
-    window.addEventListener("pointerdown", tryPlay, { once: true });
-    window.addEventListener("touchstart", tryPlay, { once: true });
+    // putar / jeda mengikuti terlihat atau tidak
+    const see = new IntersectionObserver(
+      ([e]) => {
+        inView.current = e.isIntersecting;
+        sync();
+      },
+      { threshold: PLAY_THRESHOLD },
+    );
+
+    near.observe(fig);
+    see.observe(fig);
+    document.addEventListener("visibilitychange", sync);
+    // cadangan bila autoplay diblokir browser
+    window.addEventListener("pointerdown", sync, { once: true });
+    window.addEventListener("touchstart", sync, { once: true });
 
     return () => {
-      document.removeEventListener("visibilitychange", onVisible);
-      window.removeEventListener("pointerdown", tryPlay);
-      window.removeEventListener("touchstart", tryPlay);
+      near.disconnect();
+      see.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener("pointerdown", sync);
+      window.removeEventListener("touchstart", sync);
       clearStall();
     };
-  }, []);
+  }, [sync]);
+
+  // src baru terpasang: langsung putar bila sedang terlihat
+  useEffect(() => {
+    if (load) sync();
+  }, [load, sync]);
 
   const handleMetadata = () => {
     const el = videoRef.current;
@@ -125,13 +177,14 @@ function VideoCard({ item, label }: { item: VideoItem; label: string }) {
     stallTimer.current = setTimeout(() => setStalled(true), 400);
   };
 
+  // coba ulang terbatas supaya tidak mengunduh berulang
   const handleError = () => {
     const el = videoRef.current;
-    if (!el || retries.current >= 3) return;
+    if (!el || retries.current >= MAX_RETRY) return;
     retries.current += 1;
     setTimeout(() => {
       el.load();
-      el.play().catch(() => {});
+      sync();
     }, 1500 * retries.current);
   };
 
@@ -139,6 +192,7 @@ function VideoCard({ item, label }: { item: VideoItem; label: string }) {
 
   return (
     <motion.figure
+      ref={figRef}
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
@@ -148,13 +202,12 @@ function VideoCard({ item, label }: { item: VideoItem; label: string }) {
     >
       <video
         ref={videoRef}
-        src={item.src}
+        src={load ? item.src : undefined}
         aria-label={label}
-        autoPlay
         loop
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         disablePictureInPicture
         controls={false}
         onLoadedMetadata={handleMetadata}
@@ -175,6 +228,28 @@ function VideoCard({ item, label }: { item: VideoItem; label: string }) {
       >
         <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#f5f5f7] via-[#e3e3e8] to-[#f5f5f7]" />
       </div>
+
+      {/* Hemat Data: tombol putar manual */}
+      {saveData && !load && (
+        <button
+          type="button"
+          aria-label={label}
+          onClick={() => setLoad(true)}
+          className="absolute inset-0 z-[6] flex cursor-pointer items-center justify-center"
+        >
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 shadow-md">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="#1d1d1f"
+              aria-hidden="true"
+            >
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+        </button>
+      )}
 
       {item.top && (
         <LabelRow
