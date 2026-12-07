@@ -1,7 +1,6 @@
-// FILE PENGGANTI (hapus export runtime/dynamic)
-// Simpan di: src/app/api/track/route.ts
+// Simpan di: app/api/track/route.ts (project tanpa folder src)
 // Endpoint penerima data dari aplikasi Tauri: POST /api/track
-// Dijaga header x-track-key (harus sama dengan TRACK_KEY di .env.local).
+// Dijaga header x-track-key (harus sama dengan TRACK_KEY di Vercel / .env.local).
 
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -51,10 +50,15 @@ function headerGeo(req: Request) {
 }
 
 export async function POST(req: Request) {
-  if (
-    req.headers.get("x-track-key") !== process.env.TRACK_KEY ||
-    !process.env.TRACK_KEY
-  ) {
+  // 503 = TRACK_KEY belum terbaca di server, 401 = key tidak cocok
+  const expected = process.env.TRACK_KEY;
+  if (!expected) {
+    return NextResponse.json(
+      { ok: false, error: "TRACK_KEY belum terbaca di server" },
+      { status: 503 },
+    );
+  }
+  if (req.headers.get("x-track-key") !== expected) {
     return NextResponse.json({ ok: false }, { status: 401 });
   }
   if (Number(req.headers.get("content-length") ?? 0) > 4096) {
