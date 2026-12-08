@@ -4,14 +4,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
+const LOCALES = [
+  { id: "id", label: "ID" },
+  { id: "en", label: "ENG" },
+] as const;
+
 export default function Navbar() {
   const { locale, setLocale, t } = useLanguage();
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-black/[0.06] transition-colors">
+      {/* lebar sama dengan Hero dan ImageGallery */}
       <nav
         aria-label="Global Navigation"
-        className="max-w-[1024px] mx-auto px-6 h-12 flex items-center justify-between text-xs tracking-tight"
+        className="mx-auto flex h-12 w-full items-center justify-between px-6 text-xs tracking-tight md:w-[clamp(640px,64vw,1232px)] md:px-0"
       >
         {/* logo: klik untuk ke beranda */}
         <Link
@@ -20,12 +26,12 @@ export default function Navbar() {
           className="flex shrink-0 items-center rounded-md transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0071e3]"
         >
           <Image
-            src="/assets/logo/app-icon.png"
+            src="/assets/logo/icon.png"
             alt=""
-            width={24}
-            height={24}
+            width={48}
+            height={48}
             priority
-            className="h-6 w-6 rounded-md object-contain"
+            className="h-12 w-12 rounded-md object-contain"
           />
         </Link>
 
@@ -35,33 +41,27 @@ export default function Navbar() {
             aria-label="Language Switcher"
             className="flex items-center gap-1.5 text-[#86868b]"
           >
-            <button
-              type="button"
-              onClick={() => setLocale("id")}
-              aria-pressed={locale === "id"}
-              className={`cursor-pointer transition-colors px-1 py-0.5 ${
-                locale === "id"
-                  ? "text-[#1d1d1f] font-semibold"
-                  : "hover:text-[#1d1d1f]"
-              }`}
-            >
-              ID
-            </button>
-            <span aria-hidden="true" className="text-black/20">
-              |
-            </span>
-            <button
-              type="button"
-              onClick={() => setLocale("en")}
-              aria-pressed={locale === "en"}
-              className={`cursor-pointer transition-colors px-1 py-0.5 ${
-                locale === "en"
-                  ? "text-[#1d1d1f] font-semibold"
-                  : "hover:text-[#1d1d1f]"
-              }`}
-            >
-              ENG
-            </button>
+            {LOCALES.map(({ id, label }, i) => (
+              <span key={id} className="flex items-center gap-1.5">
+                {i > 0 && (
+                  <span aria-hidden="true" className="text-black/20">
+                    |
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setLocale(id)}
+                  aria-pressed={locale === id}
+                  className={`cursor-pointer transition-colors px-1 py-0.5 ${
+                    locale === id
+                      ? "text-[#1d1d1f] font-semibold"
+                      : "hover:text-[#1d1d1f]"
+                  }`}
+                >
+                  {label}
+                </button>
+              </span>
+            ))}
           </div>
 
           <a
