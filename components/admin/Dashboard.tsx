@@ -1,4 +1,4 @@
-// Simpan di: components/admin/Dashboard.tsx (ganti file lama)
+// dashboard website
 
 "use client";
 
