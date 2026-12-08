@@ -1,10 +1,10 @@
 {
     "version":  "1.1.1",
-    "notes":  "Perbaikan menu cuaca",
-    "pub_date":  "2026-12-08T21:10:45Z",
+    "notes":  "Menambahkan auto update",
+    "pub_date":  "2026-12-08T21:23:16Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmcmJpTzZtZURETmQvcEFDY1ZOb1IzYmtmMXlCZEo4SkFTTGVQUERRb25RY1N6OHd6VHV6TXpxUktLbHF3UEhwcmx3c3QzblFOekNkMjh2Q3NpSndsQmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzY0MjQ0CWZpbGU6U2ltcGxlIElzbGFuZF8xLjEuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xLjEKNDFieFRsbXRFaTF6ZTEvL1g4NkFsZU1ZNUFsRUZjRklaaDRKOXZEdzYzQmVVM3ZwYTdNeFUvekMwQnpxYnNJV2ZqNDdMNU9ZeVhLZWx6blhyeS8yQnc9PQo=",
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmclN6UVhrNVBpK0JwUFJ4dHpvYVpFOEFNMTNuSEYvaWJjTURPZVcvVzVIalRXT1ZDMjlaeFVRdEdjN21TL0lZU3hTZ1g4NzNFNmZvSEZnbmNHTTJPUUE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzY0OTk1CWZpbGU6U2ltcGxlIElzbGFuZF8xLjEuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xLjEKckhJMTRzOFdGSWdzTWdGdDhNNHBwSitodjBUcWZYK1ppbjZTNXFEcW1VcHBYMUFGZFFybTVtVlYyWjNVZE1HeE5vd2VZMHEvYnJrK2dvaHpnM1JEQlE9PQo=",
                                              "url":  "https://supremacyui.site/assets/download/SimpleIsland_1.1.1_x64-setup.exe"
                                          }
                   }
