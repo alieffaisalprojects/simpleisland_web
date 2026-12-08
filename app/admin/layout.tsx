@@ -1,9 +1,9 @@
-// FILE PENGGANTI (hapus export const dynamic)
-// Simpan di: src/app/admin/layout.tsx
-// Penjaga admin panel: harus login DAN terdaftar di tabel admin_users.
-// Kompatibel dengan cacheComponents: bagian yang membaca cookie dibungkus <Suspense>.
+// Simpan di: app/admin/layout.tsx (ganti file lama)
+// Penjaga admin panel. Logo di kiri atas kembali ke halaman utama tanpa logout.
 
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -28,9 +28,23 @@ async function Gate({ children }: { children: React.ReactNode }) {
     <>
       <header className="sticky top-0 z-10 border-b border-black/[0.06] bg-white/80 backdrop-blur-md">
         <div className="mx-auto flex h-12 max-w-[1100px] items-center justify-between px-6 text-sm">
-          <span className="font-semibold tracking-tight">
-            Simple Island Admin
-          </span>
+          {/* logo: ke halaman utama, sesi login tetap */}
+          <Link
+            href="/"
+            aria-label="Kembali ke halaman utama"
+            className="-ml-2 flex items-center gap-2 rounded-full px-2 py-1 transition hover:bg-black/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0071e3]"
+          >
+            <Image
+              src="/assets/logo/app-icon.png"
+              alt=""
+              width={22}
+              height={22}
+              className="h-[22px] w-[22px] rounded-md object-contain"
+            />
+
+            <span className="text-[#86868b]">Dashboard</span>
+          </Link>
+
           <div className="flex items-center gap-3 text-xs text-[#6e6e73]">
             <span className="hidden sm:inline">{user.email}</span>
             <LogoutButton />

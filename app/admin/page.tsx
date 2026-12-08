@@ -1,9 +1,3 @@
-// FILE PENGGANTI
-// Simpan di: src/app/admin/page.tsx
-// Memuat data awal di server (tampil langsung), sisanya ditangani Dashboard
-// di browser: pindah tab tanpa memuat halaman, data masuk realtime.
-// Alamat: /admin  (?days=7|30|90 & level=country|province|regency|district)
-
 import { createClient } from "@/lib/supabase/server";
 import Dashboard from "@/components/admin/Dashboard";
 import {

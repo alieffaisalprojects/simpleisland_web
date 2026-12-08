@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function Navbar() {
@@ -9,8 +11,24 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-black/[0.06] transition-colors">
       <nav
         aria-label="Global Navigation"
-        className="max-w-[1024px] mx-auto px-6 h-12 flex items-center justify-end text-xs tracking-tight"
+        className="max-w-[1024px] mx-auto px-6 h-12 flex items-center justify-between text-xs tracking-tight"
       >
+        {/* logo: klik untuk ke beranda */}
+        <Link
+          href="/"
+          aria-label="Beranda"
+          className="flex shrink-0 items-center rounded-md transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0071e3]"
+        >
+          <Image
+            src="/assets/logo/app-icon.png"
+            alt=""
+            width={24}
+            height={24}
+            priority
+            className="h-6 w-6 rounded-md object-contain"
+          />
+        </Link>
+
         <div className="flex items-center gap-6">
           <div
             role="group"

@@ -287,10 +287,10 @@ export default function ImageGallery() {
       aria-label={t.gallery.ariaLabel}
       className="pt-6 pb-16 md:py-24 bg-white px-6"
     >
-      <div className="max-w-[1280px] mx-auto flex flex-col items-center">
+      <div className="w-full mx-auto flex flex-col items-center">
         <motion.div
           style={{ y: yParallax }}
-          className="w-full max-w-[1611px] flex flex-col will-change-transform"
+          className="w-full md:w-[clamp(640px,64vw,1232px)] flex flex-col will-change-transform"
         >
           <div className="flex flex-col gap-4 md:gap-6">
             {VIDEOS.map((item, i) => (

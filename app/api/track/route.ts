@@ -1,7 +1,3 @@
-// Simpan di: app/api/track/route.ts (project tanpa folder src)
-// Endpoint penerima data dari aplikasi Tauri: POST /api/track
-// Dijaga header x-track-key (harus sama dengan TRACK_KEY di Vercel / .env.local).
-
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 

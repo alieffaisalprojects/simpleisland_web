@@ -1,6 +1,3 @@
-// FILE BARU
-// Simpan di: src/components/admin/LogoutButton.tsx
-
 "use client";
 
 import { useRouter } from "next/navigation";

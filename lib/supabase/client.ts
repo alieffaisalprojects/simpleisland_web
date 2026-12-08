@@ -1,7 +1,3 @@
-// FILE BARU
-// Simpan di: src/lib/supabase/client.ts
-// Supabase untuk browser (dipakai halaman login).
-
 import { createBrowserClient } from "@supabase/ssr";
 
 export function createClient() {

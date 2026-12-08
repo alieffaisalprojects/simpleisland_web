@@ -1,6 +1,3 @@
-// Simpan di: src/lib/track.ts
-// Tipe + pemanggil RPC statistik, dipakai server (page.tsx) dan client (Dashboard.tsx).
-
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const RANGES = [7, 30, 90] as const;
