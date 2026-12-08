@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ImageGallery from "@/components/ImageGallery";
-import DownloadSection from "@/components/DownloadSection";
+import DownloadSection from "@/components/Footer";
 
 export default function Home() {
   return (
