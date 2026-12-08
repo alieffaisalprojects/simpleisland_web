@@ -8,6 +8,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import LogoutButton from "@/components/admin/LogoutButton";
+import DashboardSkeleton from "@/components/admin/DashboardSkeleton";
 
 export const metadata: Metadata = {
   title: "Admin — Simple Island",
@@ -46,7 +47,6 @@ async function Gate({ children }: { children: React.ReactNode }) {
           </Link>
 
           <div className="flex items-center gap-3 text-xs text-[#6e6e73]">
-            <span className="hidden sm:inline">{user.email}</span>
             <LogoutButton />
           </div>
         </div>
@@ -74,13 +74,7 @@ export default function AdminLayout({
 }) {
   return (
     <div className="min-h-screen bg-[#f5f5f7] text-[#1d1d1f]">
-      <Suspense
-        fallback={
-          <p className="px-6 py-24 text-center text-sm text-[#6e6e73]">
-            Memuat…
-          </p>
-        }
-      >
+      <Suspense fallback={<DashboardSkeleton />}>
         <Gate>{children}</Gate>
       </Suspense>
     </div>
