@@ -12,8 +12,13 @@ import { Download } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export const APP_NAME = "Simple Island";
-const VERSION = "1.1.0";
-export const FILE_NAME = `${APP_NAME}_${VERSION}_x64-setup.rar`;
+// cadangan bila latest.json belum terbaca; versi sebenarnya diambil otomatis
+const VERSION = "1.1.1";
+const fileNameOf = (version: string) => `SimpleIsland_${version}_x64-setup.exe`;
+export const FILE_NAME = fileNameOf(VERSION);
+// selalu ditimpa rilis.ps1 dengan installer terbaru
+const DOWNLOAD_HREF = "/assets/download/SimpleIsland-latest-setup.exe";
+const LATEST_JSON = "/updates/latest.json";
 const VIDEO_SRC =
   "https://cirbwncptcjdyfvofuqi.supabase.co/storage/v1/object/sign/hero/simpleisland.mov?token=eyJraWQiOiIzZTU3N2RhMS1iMDM1LTQyYWQtODc2Ny1kN2FmMzRkYjAzNWUiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJoZXJvL3NpbXBsZWlzbGFuZC5tb3YiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk2NzMyNzk0LCJleHAiOjE4MjgyNjg3OTR9.fUppIzdFdzbWNVoH3UccU5HhbM7B66g1vXERsFBhP708WVeSTYrph9UOqpK1-8fWdsldbCy_vtz6q57GcQO1-w";
 
@@ -25,6 +30,26 @@ const noSubscribe = () => () => {};
 const readSaveData = () =>
   !!(navigator as Navigator & { connection?: { saveData?: boolean } })
     .connection?.saveData;
+
+// versi terbaru dari latest.json (dibuat rilis.ps1), cadangan: VERSION
+function useLatestVersion() {
+  const [version, setVersion] = useState(VERSION);
+
+  useEffect(() => {
+    let alive = true;
+    fetch(LATEST_JSON, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (alive && d && typeof d.version === "string") setVersion(d.version);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  return version;
+}
 
 function VideoCard({ src, label }: { src: string; label: string }) {
   const figRef = useRef<HTMLElement>(null);
@@ -204,6 +229,8 @@ function VideoCard({ src, label }: { src: string; label: string }) {
 
 export default function SimpleIsland({ index = 0 }: { index?: number }) {
   const { t } = useLanguage();
+  const version = useLatestVersion();
+  const fileName = fileNameOf(version);
 
   return (
     <div
@@ -218,12 +245,12 @@ export default function SimpleIsland({ index = 0 }: { index?: number }) {
         label={`${t.gallery.captionPrefix} ${index + 1}`}
       />
       <a
-        href={`/assets/download/${FILE_NAME}`}
-        download={FILE_NAME}
+        href={DOWNLOAD_HREF}
+        download={fileName}
         className="inline-flex items-start justify-center gap-2 text-center text-sm font-medium text-[#0071e3] underline underline-offset-4 [overflow-wrap:anywhere] hover:text-[#0077ed]"
       >
         <Download className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-        {FILE_NAME}
+        {fileName}
       </a>
       <p className="text-center text-xs text-[#86868b]">
         {t.download.versionInfo}
