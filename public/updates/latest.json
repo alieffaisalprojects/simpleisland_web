@@ -1,11 +1,11 @@
 {
-    "version":  "1.1.1",
-    "notes":  "Menambahkan auto update",
-    "pub_date":  "2026-12-08T21:23:16Z",
+    "version":  "1.1.2",
+    "notes":  "control bar",
+    "pub_date":  "2026-12-09T22:19:54Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmclN6UVhrNVBpK0JwUFJ4dHpvYVpFOEFNMTNuSEYvaWJjTURPZVcvVzVIalRXT1ZDMjlaeFVRdEdjN21TL0lZU3hTZ1g4NzNFNmZvSEZnbmNHTTJPUUE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzY0OTk1CWZpbGU6U2ltcGxlIElzbGFuZF8xLjEuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xLjEKckhJMTRzOFdGSWdzTWdGdDhNNHBwSitodjBUcWZYK1ppbjZTNXFEcW1VcHBYMUFGZFFybTVtVlYyWjNVZE1HeE5vd2VZMHEvYnJrK2dvaHpnM1JEQlE9PQo=",
-                                             "url":  "https://supremacyui.site/assets/download/SimpleIsland_1.1.1_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmcllFMnV3WGhiWExSb2l2RHIweEtUc2tJeDdCajhkUTgxaHdQVlUzMWxRM1dlYUl5VzVubW10bExlVk5MN1JTSHFrL2NHUUlqOEFOVHZ6VVFLd1FraFFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODU0NzkzCWZpbGU6U2ltcGxlIElzbGFuZF8xLjEuMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xLjIKbGdMdUE3NEVEUTJOVFNHYnBkQko5QWZpWUxkNXJQQ2JuZjhwSnVwMUVHdmxMTG9wK0FERi91czkycWR3SE5LY0JxeWlEcEZDZi9ZZlVEeTdCQTUrRHc9PQo=",
+                                             "url":  "https://supremacyui.site/assets/download/SimpleIsland_1.1.2_x64-setup.exe"
                                          }
                   }
 }
