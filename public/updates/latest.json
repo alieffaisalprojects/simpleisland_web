@@ -1,10 +1,10 @@
 {
     "version":  "1.1.4",
     "notes":  "control bar",
-    "pub_date":  "2026-12-15T01:06:31Z",
+    "pub_date":  "2026-12-15T02:38:10Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmcmN2VDdtVHRqY09uM0dwc1ZPVTlpUXcwYmw2cnlrd1VnL1hTdFdtcXdJTmVXMSsyMlUxV2tBMWN6NmcrcUR6Q2FmY2hJVWtCNEtpazFJTEpDbnBlaXc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mjk2NzkwCWZpbGU6U2ltcGxlIElzbGFuZF8xLjEuNF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xLjQKRGFVTXlqUCszMnB3TWtvQ09VcGIyVU9xMVpLUGhNd0RZUUhkaG9nNlJFcXpmQkF0aVJSV1crNmh4OVlIVWlUUEhpVlN2UjlzR1A1cldCQXV1OWxBQmc9PQo=",
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmclIvc2FwL0lOMEMyNUZmVkV1UEFHM3R5YmhqTzA4QVRFbHNBNis2dVFUVjd0eGlQT05aMDRubk5OdTViNlhwL3NTdmp0NStVQ2wzVlRhZDlBK1VKbkE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzAyMjkwCWZpbGU6U2ltcGxlIElzbGFuZF8xLjEuNF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xLjQKeFRnMFdPM0w3ZFRXL2ZTWVV4cndYWVUzZm1SMVRjUnBLYWp4U1A0VGE2V1JOR1lHSTlrUWhnS2x4UllVVnN1dHE4WmpDM1VpQ0dURGxCdE9KQ3BuQUE9PQo=",
                                              "url":  "https://supremacyui.site/assets/download/SimpleIsland_1.1.4_x64-setup.exe"
                                          }
                   }
