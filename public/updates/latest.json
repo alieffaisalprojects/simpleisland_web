@@ -1,11 +1,11 @@
 {
-    "version":  "1.1.7",
+    "version":  "1.1.8",
     "notes":  "big update setting apps",
-    "pub_date":  "2026-12-17T00:22:11Z",
+    "pub_date":  "2026-12-17T00:52:37Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmclZKRUJpczBZTCtUbFpaNE5uOUNYWUJCVUFwVzdVaXZURWxaUyszb0JtRDdJWitlMTUxd2tMbEJ1eEJseHJUR3RNM3JrT2xTdkNJSzRlV1FmMms4S2djPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDY2OTMxCWZpbGU6U2ltcGxlIElzbGFuZF8xLjEuN194NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xLjcKL0RDQ08xaVRJNVRydEs4citHOG9PcGlmTUlOMklpelRiK2UwR01hMFRoeTV3L3ZzaTk2TjBPWW5wOExQK0J4cmRiTWdGeExaZlEzWFFnMlBVUzJhRHc9PQo=",
-                                             "url":  "https://supremacyui.site/assets/download/SimpleIsland_1.1.7_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmcmJBR2hQMDdFWEJwRmNiOGRraXFlU3IvSVlYS045Q3FRUUd2cXFHMHVWc3Y1K2MxVWZEZDlsYWkrVWJ6bzlsQWoxMkJYMEtzcm9UL1pweXJKRkJ3bUFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDY4NzU2CWZpbGU6U2ltcGxlIElzbGFuZF8xLjEuOF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xLjgKZFN2ZnRWQlBqSzI3UjNyZzM2L3g2dFVzQVozZEdLYjY4UmozRlVNYlAzMjBuMGVTU1FMbGhWT0M1K1JkSGU1bWJCTE1JQ3h3Rkh0eUMvWmtWSWFOQmc9PQo=",
+                                             "url":  "https://supremacyui.site/assets/download/SimpleIsland_1.1.8_x64-setup.exe"
                                          }
                   }
 }
