@@ -1,10 +1,10 @@
 {
     "version":  "2.0.0",
     "notes":  "big update setting appsd all rounder",
-    "pub_date":  "2026-12-17T04:12:33Z",
+    "pub_date":  "2026-12-17T04:38:27Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmclpjZGJmdktSeEcxVHNGMi9sVC9JMlA4UEM4RUdiZ1NOVU81bEdaQnVPWGdOeXhvMkExZTZrSkkxVDdxSThMam8ydXVZNlB6N2xaWGFjMXRDYlBEakFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDgwNzUzCWZpbGU6U2ltcGxlIElzbGFuZF8yLjAuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246Mi4wLjAKWi82WkNlYzNRbytINlcwSTdIQnhuOGw2SGNndFpTbWsxUkhlNzFjSjJvZ3hOYlBQd3hVa0NGWWZpeS9KNnhjeFZrQ3c2b2JLaGlSbVc1SWVhdUp2Qmc9PQo=",
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmclE5ZFE4Ymd4UFJjcHVSVTlHT2FOSk1JenBqdTNSMnNnRkd4RGNaOHV6Vmw1Z2N0MDYyT0tuYlI5TUZpU3RzVCtOU3FnYVBuS3ROSXdmZ29xRjJKd0FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDgyMzA2CWZpbGU6U2ltcGxlIElzbGFuZF8yLjAuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246Mi4wLjAKZitjV2lNbVlkRE5MWkVrbVFNYnkwU0lzRFNiRnk5NnNLV0N0MHpDK1o5cm9XTWxxdkV2cHJYc3dUcmZuamYrYXdJalZOeE9wYWZxKzMrckpRYVF2QlE9PQo=",
                                              "url":  "https://supremacyui.site/assets/download/SimpleIsland_2.0.0_x64-setup.exe"
                                          }
                   }
