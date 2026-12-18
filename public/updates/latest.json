@@ -1,11 +1,11 @@
 {
-    "version":  "2.0.3",
-    "notes":  "update udpater",
-    "pub_date":  "2026-12-18T04:50:43Z",
+    "version":  "2.0.4",
+    "notes":  "update hover menus",
+    "pub_date":  "2026-12-18T08:21:22Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmclZ5Vk1DSVR3bElRWVRFM09jQ3ZCd2RUQndmTXI1ancxQ3Q1NW85V3VVVm1QYjZvcDB3NG84Z1daTHhjcjg5ajhTM3p4QVpXYlNIdHc3eEVia01mMndJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTY5NDQyCWZpbGU6U2ltcGxlIElzbGFuZF8yLjAuM194NjQtc2V0dXAuZXhlCXZlcnNpb246Mi4wLjMKbEMzS2d5TndIeGpxTTFxR2V4bUpnbkFpc0gvMWpGeGc0dGFwcFpDTDQyTGp5UnRVdStTNmJhK0U5d1Z4WVRIT0hhNEJoRzhQT1h6clJFcEtFck9YQnc9PQo=",
-                                             "url":  "https://supremacyui.site/assets/download/SimpleIsland_2.0.3_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmcldGVStMS0w2ajMxV0hMZkE5WnBpaTZmOWZQVnNQN3hXYXNMRzNmenpnU0dUc1FmNXNNSXhYNXR5QUpHQzY5eEdNMEYyN2RXMDc5TmZ3STJqQXhWdmdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTgyMDgxCWZpbGU6U2ltcGxlIElzbGFuZF8yLjAuNF94NjQtc2V0dXAuZXhlCXZlcnNpb246Mi4wLjQKcisvL0YveCtqNjVacWhYbWt2VFVkWUFqKytJRWJtaG9Ba0VoYUFVR3VLTnNzSVArQnZpUldHUHN5dk1ibUp1Sjh6R2wyYWhrMGJEWUw3dElkZzg3Q2c9PQo=",
+                                             "url":  "https://supremacyui.site/assets/download/SimpleIsland_2.0.4_x64-setup.exe"
                                          }
                   }
 }
