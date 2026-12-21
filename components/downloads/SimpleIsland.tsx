@@ -69,7 +69,7 @@ export default function SimpleIsland({ index = 0 }: { index?: number }) {
 
       {/* lewat /api/download supaya setiap unduhan terhitung di dashboard */}
       <a
-        href={`/api/download?v=${encodeURIComponent(version)}`}
+        href="/assets/download/SimpleIsland-latest-setup.exe"
         download={fileName}
         className="inline-flex items-start justify-center gap-2 text-center text-sm font-medium text-[#0071e3] underline underline-offset-4 [overflow-wrap:anywhere] hover:text-[#0077ed]"
       >
