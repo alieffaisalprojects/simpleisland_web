@@ -1,11 +1,11 @@
 {
-    "version":  "2.1.0",
-    "notes":  "major update settings app dan components",
-    "pub_date":  "2026-12-20T21:16:57Z",
+    "version":  "2.1.1",
+    "notes":  "perbaikan glitch",
+    "pub_date":  "2026-12-21T21:55:30Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmclZ2aVN6UXc5TGRCeUoxWE5OQVB0REtVc3BPQWFrY3F4dEF4RUhhcjdXSzQzbnFrRTVocDdmNGhaNnVrZHpRdHdudUsrZmFCTEkrNWNIYzlBMlFJZkFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODAxNDE2CWZpbGU6U2ltcGxlIElzbGFuZF8yLjEuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246Mi4xLjAKZmtlRExXTUhFY05SellJQ0xUS2twUVpEUWtZdGowZWVzVHl6QjNrTEdhM2pqYldVMFdQM3RLV3NuZGpWTnJKdlByZWp2Y0hqSWhUU2tvc0lJTE9QQmc9PQo=",
-                                             "url":  "https://supremacyui.site/assets/download/SimpleIsland_2.1.0_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmcmFJelJXZ2h1RHZXaDBDUWJGcjNIY1dQbkszNE94ZmplT250Wk9oQTdhRTZKcDFjYlp1S3o0OERsQlhzWURxYzhsQkM5YmZuME8zT0NjM1I3Um80Q0E0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODkwMTI5CWZpbGU6U2ltcGxlIElzbGFuZF8yLjEuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246Mi4xLjEKTDZ5RW1EQ2E1TzVuZnU5ZjBrYmpIVWk4bW9oTVNySjFGSERsdklkODdjKzkyRkFiTC9sYVh6WDRlMjYrZFJFUFRlZy96blpPMkxOUFlYODdlTk13RGc9PQo=",
+                                             "url":  "https://supremacyui.site/assets/download/SimpleIsland_2.1.1_x64-setup.exe"
                                          }
                   }
 }
