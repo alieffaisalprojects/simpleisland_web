@@ -3,19 +3,38 @@
     "downloadLink": "Unduh"
   },
   "hero": {
-    "subtitle": "Simply creating a better UI than what we see now."
+    "taglineLine1": "Superior UI Experience",
+    "taglineLine2": "Across Platforms",
+    "handle": "@supremacyui",
+    "logoAlt": "Logo Supremacy UI",
+    "subtitle": "Simply creating a better UI than what we see now.",
+    "contribute": {
+      "prompt": "ingin ikut berkontribusi?",
+      "danaAlt": "Logo DANA"
+    }
   },
   "gallery": {
     "ariaLabel": "Galeri Pratinjau Simple Island",
-    "captionPrefix": "Tampilan Antarmuka"
+    "captionPrefix": "Tampilan Antarmuka",
+    "systemRequirements": {
+      "title": "Spesifikasi Pengembang",
+      "gpuLabel": "GPU:",
+      "gpuValue": "NVIDIA GTX 1650",
+      "cpuLabel": "CPU:",
+      "cpuValue": "Intel Core  i5-10300H",
+      "ramLabel": "RAM:",
+      "ramValue": "16 GB",
+      "osLabel": "OS:",
+      "osValue": "Windows 11 (64-bit)"
+    }
   },
   "download": {
     "title": "Siap mencoba Simple Island?",
     "description": "Tersedia untuk sistem operasi Windows. Ringan, cepat, dan tanpa konfigurasi rumit.",
     "buttonText": "Unduh untuk Windows (.rar)",
-    "versionInfo": "Versi 1.1.0 • Windows 10 / 11 (64-bit)"
+    "versionInfo": "Versi 2.1.0 • Windows 11 (64-bit)"
   },
   "footer": {
-    "copyright": "Hak Cipta © 2026 Faisal Adriansyah. Seluruh hak cipta dilindungi."
+    "copyright": "Hak Cipta © 2026 SupremacyUI. Seluruh hak cipta dilindungi."
   }
 }

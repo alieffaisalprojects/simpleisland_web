@@ -31,7 +31,13 @@ function curve(pts: [number, number][]) {
   }, "");
 }
 
-export default function DailyChart({ data }: { data: Point[] }) {
+export default function DailyChart({
+  data,
+  unit = "pengguna aktif",
+}: {
+  data: Point[];
+  unit?: string;
+}) {
   const gid = useId().replace(/:/g, "");
   const boxRef = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
@@ -116,7 +122,7 @@ export default function DailyChart({ data }: { data: Point[] }) {
               width={w}
               height={H}
               role="img"
-              aria-label={`Pengguna aktif per hari, puncak ${max}, rata-rata ${avg.toFixed(1)}`}
+              aria-label={`${unit} per hari, puncak ${max}, rata-rata ${avg.toFixed(1)}`}
               onPointerMove={onMove}
               onPointerDown={onMove}
               onPointerLeave={() => setHover(null)}
@@ -263,7 +269,7 @@ export default function DailyChart({ data }: { data: Point[] }) {
               >
                 <div className="text-white/60">{fmtDay(hv.day, true)}</div>
                 <div className="font-semibold tabular-nums">
-                  {hv.value} pengguna aktif
+                  {hv.value} {unit}
                 </div>
               </div>
             )}

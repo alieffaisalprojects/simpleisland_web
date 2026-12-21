@@ -10,46 +10,55 @@ export const LEVELS = [
 export type Level = (typeof LEVELS)[number]["id"];
 
 export interface Summary {
-  total_installs: number;
   online_now: number;
   active_today: number;
-  active_range: number;
+  active_7d: number;
+  active_30d: number;
+  total_installs: number;
   new_range: number;
-  sessions_range: number;
-  avg_session_min: number;
-}
-export interface GeoRow {
-  country: string | null;
-  province: string | null;
-  regency: string | null;
-  district: string | null;
-  installs: number;
-  sessions: number;
-  last_seen: string;
-}
-export interface SessionRow {
-  session_id: string;
-  install_id: string;
-  started_at: string;
-  last_seen: string;
-  duration_min: number;
-  app_version: string | null;
-  country: string | null;
-  province: string | null;
-  regency: string | null;
-  district: string | null;
-}
-export interface DayRow {
-  day: string;
-  active_installs: number;
+  downloads_total: number;
+  downloads_range: number;
 }
 
-// semua data satu rentang hari, termasuk keempat tingkat wilayah,
-// supaya pindah tab wilayah tidak perlu memuat lagi
-export interface Bundle {
-  summary: Summary | null;
+export interface DayRow {
+  day: string;
+  active: number;
+  new: number;
+  downloads: number;
+}
+
+export interface Count {
+  name: string;
+  count: number;
+}
+
+export interface GeoRow {
+  name: string | null;
+  parent: string | null;
+  devices: number;
+  last_seen: string;
+}
+
+// semua angka dashboard untuk satu rentang hari, dalam satu panggilan
+export interface Overview {
+  summary: Summary;
   daily: DayRow[];
+  versions: Count[];
+  os: Count[];
   geo: Record<Level, GeoRow[]>;
+}
+
+export interface DeviceRow {
+  install_id: string;
+  first_seen: string;
+  last_seen: string;
+  online: boolean;
+  app_version: string | null;
+  os: string | null;
+  country: string | null;
+  province: string | null;
+  regency: string | null;
+  district: string | null;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -64,60 +73,26 @@ export function parseLevel(v?: string): Level {
   return LEVELS.some((l) => l.id === v) ? (v as Level) : "regency";
 }
 
-export async function loadBundle(sb: Sb, days: number): Promise<Bundle> {
-  const [sum, daily, ...geo] = await Promise.all([
-    sb.rpc("track_summary", { p_days: days }),
-    sb.rpc("track_daily", { p_days: days }),
-    ...LEVELS.map((l) => sb.rpc("track_geo", { p_level: l.id, p_days: days })),
-  ]);
-
-  const err = sum.error || daily.error || geo.find((g) => g.error)?.error;
-  if (err) throw new Error(err.message);
-
-  return {
-    summary: ((sum.data as Summary[] | null) ?? [])[0] ?? null,
-    daily: (daily.data as DayRow[] | null) ?? [],
-    geo: Object.fromEntries(
-      LEVELS.map((l, i) => [l.id, (geo[i].data as GeoRow[] | null) ?? []]),
-    ) as Record<Level, GeoRow[]>,
-  };
-}
-
-export async function loadSessions(sb: Sb, limit = 30): Promise<SessionRow[]> {
-  const { data, error } = await sb.rpc("track_recent_sessions", {
-    p_limit: limit,
-  });
+export async function loadOverview(sb: Sb, days: number): Promise<Overview> {
+  const { data, error } = await sb.rpc("admin_overview", { p_days: days });
   if (error) throw new Error(error.message);
-  return (data as SessionRow[] | null) ?? [];
+  return data as Overview;
 }
 
-// hapus satu sesi (hanya admin)
-export async function deleteSession(
-  sb: Sb,
-  sessionId: string,
-): Promise<number> {
-  const { data, error } = await sb.rpc("track_delete_session", {
-    p_session_id: sessionId,
-  });
+export async function loadDevices(sb: Sb, limit = 15): Promise<DeviceRow[]> {
+  const { data, error } = await sb.rpc("admin_devices", { p_limit: limit });
   if (error) throw new Error(error.message);
-  return Number(data ?? 0);
+  return (data as DeviceRow[] | null) ?? [];
 }
 
-// hapus semua data satu perangkat (hanya admin)
-export async function deleteInstall(
+// hapus satu perangkat beserta riwayat harinya (hanya admin)
+export async function deleteDevice(
   sb: Sb,
   installId: string,
 ): Promise<number> {
-  const { data, error } = await sb.rpc("track_delete_install", {
+  const { data, error } = await sb.rpc("admin_delete_device", {
     p_install_id: installId,
   });
   if (error) throw new Error(error.message);
   return Number(data ?? 0);
-}
-
-// tanggal hari ini di WIB, format YYYY-MM-DD
-export function todayWib(): string {
-  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Jakarta" }).format(
-    new Date(),
-  );
 }

@@ -8,7 +8,7 @@ import { useLanguage } from "@/context/LanguageContext";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 const SOCIALS = [
-  { name: "tiktok", href: "https://www.tiktok.com/@supremacyui" },
+  { name: "tiktok", href: "https://www.tiktok.com/@supremacyui.site" },
   { name: "youtube", href: "https://www.youtube.com/" },
   { name: "instagram", href: "https://www.instagram.com/" },
 ];
@@ -61,9 +61,9 @@ export default function Hero() {
 
         <div className="relative z-10 flex flex-col items-center px-6 pt-[72px] text-center sm:pt-24 md:pt-32">
           <p className="text-[11px] font-light uppercase leading-loose tracking-[0.32em] text-white/85 sm:text-base md:text-xl">
-            Superior UI Experience
+            {t.hero.taglineLine1}
             <br />
-            Across Platforms
+            {t.hero.taglineLine2}
           </p>
 
           <ul className="mt-5 flex items-center divide-x divide-white/30 md:mt-8">
@@ -117,7 +117,7 @@ export default function Hero() {
                 transition={{ duration: 0.7, delay: 0.35, ease: EASE }}
                 className="cursor-pointer text-xs font-medium tracking-[-0.01em] text-[#6e6e73] transition-colors hover:text-[#1d1d1f] focus-visible:underline sm:text-sm md:text-base"
               >
-                @supremacyui
+                {t.hero.handle}
               </motion.button>
               <AnimatePresence>
                 {showPopup && (
@@ -129,12 +129,12 @@ export default function Hero() {
                     className="absolute left-0 top-full z-[99999] mt-2 flex w-72 flex-col gap-3 rounded-2xl border border-black/[0.08] bg-white p-4 shadow-md"
                   >
                     <p className="text-left text-xs font-medium text-[#1d1d1f]">
-                      ingin ikut berkontribusi?
+                      {t.hero.contribute.prompt}
                     </p>
                     <div className="flex items-center justify-between rounded-xl bg-[#f5f5f7] px-3 py-2">
                       <img
                         src="/assets/logo_dana.webp"
-                        alt="Logo DANA"
+                        alt={t.hero.contribute.danaAlt}
                         className="h-5 w-auto object-contain"
                       />
                       <span className="text-xs font-medium tracking-tight text-[#1d1d1f]">
@@ -155,7 +155,7 @@ export default function Hero() {
           >
             <Image
               src="/assets/logo/icon.png"
-              alt="Logo Supremacy UI"
+              alt={t.hero.logoAlt}
               width={128}
               unoptimized
               height={128}

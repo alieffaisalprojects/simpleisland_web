@@ -3,19 +3,38 @@
     "downloadLink": "Download"
   },
   "hero": {
-    "subtitle": "Simply creating a better UI than what we see now."
+    "taglineLine1": "Superior UI Experience",
+    "taglineLine2": "Across Platforms",
+    "handle": "@supremacyui",
+    "logoAlt": "Supremacy UI Logo",
+    "subtitle": "Simply creating a better UI than what we see now.",
+    "contribute": {
+      "prompt": "Want to contribute?",
+      "danaAlt": "DANA Logo"
+    }
   },
   "gallery": {
     "ariaLabel": "Simple Island Preview Gallery",
-    "captionPrefix": "Interface Preview"
+    "captionPrefix": "Interface Preview",
+    "systemRequirements": {
+      "title": "Developer Specifications",
+      "gpuLabel": "GPU:",
+      "gpuValue": "NVIDIA GTX 1650",
+      "cpuLabel": "CPU:",
+      "cpuValue": "Intel Core i5-10300H",
+      "ramLabel": "RAM:",
+      "ramValue": "Minimum 16 GB ",
+      "osLabel": "OS:",
+      "osValue": "Windows 11 (64-bit)"
+    }
   },
   "download": {
     "title": "Ready to experience Simple Island?",
     "description": "Available natively for Windows. Lightweight, fast, and zero clutter.",
     "buttonText": "Download for Windows (.rar)",
-    "versionInfo": "Version 1.1.0 • Windows 10 / 11 (64-bit)"
+    "versionInfo": "Version 2.1.0 • Windows 11 (64-bit)"
   },
   "footer": {
-    "copyright": "Copyright © 2026 Faisal Adriansyah. All rights reserved."
+    "copyright": "Copyright © 2026 SupremacyUI. All rights reserved."
   }
 }

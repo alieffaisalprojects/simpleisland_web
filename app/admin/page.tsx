@@ -1,13 +1,12 @@
 import { createClient } from "@/lib/supabase/server";
 import Dashboard from "@/components/admin/Dashboard";
 import {
-  loadBundle,
-  loadSessions,
+  loadDevices,
+  loadOverview,
   parseDays,
   parseLevel,
-  todayWib,
-  type Bundle,
-  type SessionRow,
+  type DeviceRow,
+  type Overview,
 } from "@/lib/track";
 
 export default async function AdminPage({
@@ -20,26 +19,23 @@ export default async function AdminPage({
   const level = parseLevel(sp.level);
 
   const supabase = await createClient();
-  const [bundle, sessions] = await Promise.allSettled([
-    loadBundle(supabase, days),
-    loadSessions(supabase),
+  const [overview, devices] = await Promise.allSettled([
+    loadOverview(supabase, days),
+    loadDevices(supabase),
   ]);
 
-  const failed = [bundle, sessions].find((r) => r.status === "rejected");
-  // dibaca setelah data request (searchParams, cookie): aman untuk cacheComponents
-  const today = todayWib();
+  const failed = [overview, devices].find((r) => r.status === "rejected");
 
   return (
     <Dashboard
       initialDays={days}
       initialLevel={level}
-      initialBundle={
-        bundle.status === "fulfilled" ? (bundle.value as Bundle) : null
+      initialOverview={
+        overview.status === "fulfilled" ? (overview.value as Overview) : null
       }
-      initialSessions={
-        sessions.status === "fulfilled" ? (sessions.value as SessionRow[]) : []
+      initialDevices={
+        devices.status === "fulfilled" ? (devices.value as DeviceRow[]) : []
       }
-      initialToday={today}
       initialError={
         failed?.status === "rejected"
           ? String((failed.reason as Error)?.message ?? failed.reason)

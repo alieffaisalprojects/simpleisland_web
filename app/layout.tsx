@@ -9,8 +9,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Simple Island — by Faisal Adriansyah",
-  description: "Minimalist Windows utility application by Faisal Adriansyah.",
+  title: "SupremacyUI",
+  description: "Minimalist and Useful.",
 };
 
 export default function RootLayout({
