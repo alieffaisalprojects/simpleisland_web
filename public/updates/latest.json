@@ -1,11 +1,11 @@
 {
-    "version":  "2.1.5",
-    "notes":  "Rombak Tampilan",
-    "pub_date":  "2026-12-22T13:59:27Z",
+    "version":  "2.1.6",
+    "notes":  "update pets",
+    "pub_date":  "2026-12-23T04:39:29Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmcmErcHZHK2RXVEJBSGoxamtUSG1NNGZkUEhqYzBreCtnUXFXZm85clgvYU45ZnF0UzZvYXJDcHBqZTlsN3dzOXlwRzVsNjljejFhdXFqSHord2ZuaFFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTQ3OTY1CWZpbGU6U2ltcGxlIElzbGFuZF8yLjEuNV94NjQtc2V0dXAuZXhlCXZlcnNpb246Mi4xLjUKTHVaeGNSV21lbHZzazdhKzZqN3F0SGFRdVJhKzhsdGprNVRuUEUxVlNicDdjY1d4bjhkUVcwSXNodlNIbnRPS21WOThESGVONzNSRm02WUlLYXpsQXc9PQo=",
-                                             "url":  "https://supremacyui.site/assets/download/SimpleIsland_2.1.5_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmclJqdE5NNU1nZjJYajZ5MnVMKzdmQUtEVTcvV1RyQWJlelk0RGV6SGhvOVdFLzBUZXVTNHBBRnl1NVNtU1hNR0NKOFJQeUtXWXhGQVVtT283c2hLTGc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDAwNzY4CWZpbGU6U2ltcGxlIElzbGFuZF8yLjEuNl94NjQtc2V0dXAuZXhlCXZlcnNpb246Mi4xLjYKWFFlMGJvSmk1TCttbTNadWtoVUF4U09XQ1E0UmNCV21iVTNMbTR3SDlFSzQ2a0VFYjFmc3M4dFFpZGpWZjVMaFkycnl1ZTJIKy9IY2s5WHlXdms0RHc9PQo=",
+                                             "url":  "https://supremacyui.site/assets/download/SimpleIsland_2.1.6_x64-setup.exe"
                                          }
                   }
 }
