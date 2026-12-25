@@ -1,11 +1,11 @@
 {
-    "version":  "2.1.9",
-    "notes":  "perbaikan bug dan menambahkan beberapa fitur",
-    "pub_date":  "2026-12-25T04:36:12Z",
+    "version":  "2.2.1",
+    "notes":  "perbaikan bug dan menambahkan beberapa fitur dan poptimasi",
+    "pub_date":  "2026-12-25T07:30:23Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmcmNJLzdCeGF0NGsycTB1VGlrNTl0REQweUZhci8zOThVSW54RGpXYkZidGIvOXBkNjIwbUtyVHVQVGVxcGJLeUpGYWhWYmJMVXhlaEtRT2FRNGZpbEFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTczMzcyCWZpbGU6U2ltcGxlIElzbGFuZF8yLjEuOV94NjQtc2V0dXAuZXhlCXZlcnNpb246Mi4xLjkKOVJYNEhqTHk0Q0w1TXd2djZJVmNYMGRzZHp0ZzRHangvdGtlTFN6aXhGK2U2WlBKcG0yeXZQbGpyY0V2NGxPeGhJZ1RZVmRiakJvaWhuMmcyR29aQ2c9PQo=",
-                                             "url":  "https://supremacyui.site/assets/download/SimpleIsland_2.1.9_x64-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSTXEweVh5NGJmclE0TEl4OVVzTVJZd2s0dm5TV2dKSmFidTdtcE9MZ3J2Z2cramdUWWliOFpRbVptUzVZRm5HbEdqY2VuK3BETmtibTRhUjBiUGJDV3lZSHFiZnI0WFFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTgzODIyCWZpbGU6U2ltcGxlIElzbGFuZF8yLjIuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246Mi4yLjEKTHFJcGYyNURFeThMQ3pCOVczSW1SVC8zSlRIb2VjU2tGdTV3dFlHNDVxTHNwRGRUTDRkOGFmWlVSSWM0V3ArM1V0OUN1SEF0dWNXZmFpeUgvdDBzRGc9PQo=",
+                                             "url":  "https://supremacyui.site/assets/download/SimpleIsland_2.2.1_x64-setup.exe"
                                          }
                   }
 }
